@@ -135,6 +135,11 @@ PRODUCT_COPY_FILES += \
 # ViPER4AndroidFX
 $(call inherit-product-if-exists, packages/apps/ViPER4AndroidFX/config.mk)
 
+# Codec2
+# The QTI decoders return UBWC buffers in block model mode, which FrameDecoder can't read.
+# Every video thumbnail then fails after a 2 second timeout.
+$(call soong_config_set_bool,stagefright,target_disable_thumbnail_block_model,true)
+
 # Camera
 $(call soong_config_set_bool,camera,override_format_from_reserved,true)
 $(call soong_config_set,camera,package_name,com.xiaomi.sessionparams.clientName)
