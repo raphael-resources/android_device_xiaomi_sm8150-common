@@ -110,6 +110,24 @@
                 android:value="-255" />
         </activity>
 
+        <activity
+            android:name=".display.HdrBoostSettingsActivity"
+            android:exported="false"
+            android:label="@string/hdr_boost_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_hdr_boost" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/hdr_boost_summary" />
+        </activity>
+
     </application>
 
 </manifest>
